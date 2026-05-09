@@ -1,0 +1,342 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at bottom, #0b1026, #000);
+    font-family: poppins, sans-serif;
+}
+
+.langit{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.profil{
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    width: 90px;
+    height: 90px;
+     border-radius: 50%;
+    object-fit: cover;
+     border: 3
+      z-index: 1500;
+    transition: 0.3s;
+}
+
+.profil:hover{
+    transform: scale(1.08);
+    box-shadow:
+        0 0 15px white,
+        0 0 30px #8a96ff,
+        0 0 45px #00d4ff;
+}
+.star{
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{
+        opacity: 0.2;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+h5{
+    position: absolute;
+    width: 100%;
+    top: 5%;
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    z-index: 100;
+    text-shadow: 0 0 20px #b7bbe39b;
+}
+
+.bulan{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #ffffff,
+        #cfd8ff 60%,
+        #8a96d8 100%
+    );
+
+    box-shadow:
+        0 0 40px #9ea8ff,
+        0 0 80px #6979ff,
+        0 0 120px #4b5cff;
+
+    z-index: 10;
+}
+
+.bulanc1,
+.bulanc2,
+.bulanc3{
+    position: absolute;
+    background: rgba(17, 16, 16, 0.94);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.94);
+}
+
+.bulanc1{
+    width: 25px;
+    height: 25px;
+    top: 40px;
+    left: 50px;
+}
+
+.bulanc2{
+    width: 18px;
+    height: 18px;
+    top: 90px;
+    left: 100px;
+}
+
+.bulanc3{
+    width: 30px;
+    height: 30px;
+    top: 120px;
+    left: 45px;
+}
+
+.orbit1,
+.orbit2,
+.orbit3{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(229, 65, 141, 0.89);
+    border-radius: 50%;
+    box-shadow: 0 0 20px #e5418d, 0 0 40px #ac41e5;
+}
+
+.orbit1{
+    width: 300px;
+    height: 300px;
+    animation: spin 12s linear infinite;
+}
+
+.orbit2{
+    width: 450px;
+    height: 450px;
+    animation: spin 20s linear infinite reverse;
+}
+
+.orbit3{
+    width: 600px;
+    height: 600px;
+    animation: spin 30s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.planet1,
+.planet2,
+.planet3{
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.planet1{
+    width: 40px;
+    height: 40px;
+    background: #ff66ff;
+    box-shadow: 0 0 20px #ff66ff;
+}
+
+.planet2{
+    width: 80px;
+    height: 80px;
+    background: #66d9ff;
+    box-shadow: 0 0 20px #032d3a;
+}
+
+.planet3{
+    width: 20px;
+    height: 20px;
+    background: #ffe066;
+    box-shadow: 0 0 20px #f4cb27;
+}
+
+.bintang-jatuh{
+    position: absolute;
+    width: 5px;
+    height: 100px;
+    background: linear-gradient(white, transparent);
+    transform: rotate(45deg);
+    opacity: 0.8;
+    animation: shoot 4s linear infinite;
+   box-shadow: 0 0 10px white, 0 0 20px #adb3e9;
+}
+
+@keyframes shoot{
+    0%{
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 1;
+    }
+    100%{
+        transform: translate(-1000px, 1000px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+.add-note-btn{
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    width: 60px;
+    height: 60px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(45deg, #7b68ee, #00d4ff);
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px #7b68ee,
+        0 0 40px #00d4ff;
+
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.add-note-btn:hover{
+    transform: scale(1.1) rotate(90deg);
+}
+
+.popup-catatan{
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+}
+
+.notebook{
+    width: 400px;
+    max-width: 90%;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    background: rgba(20, 20, 50, 0.95);
+    box-shadow: 0 0 30px #11093d;
+
+    color: white;
+}
+
+.notebook h5{
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+#catatan-input{
+    width: 100%;
+    height: 150px;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    resize: none;
+    outline: none;
+
+    background: #111633;
+    color: white;
+    font-size: 14px;
+}
+
+.note-action{
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.note-action button{
+    flex: 1;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+#saveNote{
+    background: #7b68ee;
+    color: white;
+}
+
+/
+#closeNote{
+    background: #444;
+    color: white;
+}
+
+.note-star{
+    position: absolute;
+
+    width: 14px;
+    height: 14px;
+
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px #8a96ff,
+        0 0 30px #8a96ff;
+
+    cursor: pointer;
+    z-index: 50;
+
+    animation: blink 2s infinite alternate;
+}
